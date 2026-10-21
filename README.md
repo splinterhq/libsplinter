@@ -1,6 +1,6 @@
 ![Splinter Header](https://splinterhq.github.io/design/splinter-readme-hero-dark.png "Think of it like semantic breadboard.")
 
-# Splinter — A Cooperative Userspace Hypervisor that provides Inference, KV, Vectors, Graph & Governance in the same memory lane as the socket.
+# Splinter — A Cooperative Userspace (Type-II) Hypervisor that provides Inference, KV, Vectors, Graph & Governance in the same memory lane as the CPU socket.
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
 
@@ -158,7 +158,7 @@ Contributions of every kind are genuinely welcome — code, docs, benchmarks, bi
 - For anything beyond trivial, be willing to help maintain it — and if it's outside the current development focus, open an issue to discuss first.
 - Ideas don't have to be conventional, but they should be grounded in real work you're doing or trying to do.
 
-Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull request. **One important note on pace:** the maintainer is a brain-cancer survivor doing active research, so PRs may surge forward and then go quiet for a week or more. That's normal here. The maintainer isn't reachable via chat or social platforms (including Discord) — GitHub issues and pull requests are the way in. It's nothing personal; it's just how the work gets done well.
+Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull request. **One important note on pace:** the maintainer is a brain-cancer survivor doing active research, so PRs may surge forward and then go quiet for a week or more. That's normal here. The maintainer isn't reachable via chat or social platforms (including Discord) — Codeberg issues and pull requests are the way in. It's nothing personal; it's just how the work gets done well.
 
 ## Governance and Open-Source Commitment
 
