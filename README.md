@@ -1,10 +1,6 @@
-![Splinter Header](https://splinterhq.github.io/design/splinter-readme-hero-dark.png "Think of it like semantic breadboard.")
-
 # Splinter — A Cooperative Userspace (Type-II) Hypervisor that provides Inference, KV, Vectors, Graph & Governance in the same memory lane as the CPU socket.
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
-
-![EAGAIN is a signal](https://splinterhq.github.io/design/badges/eagain-is-a-signal.png "Feel free to use this badge if you use Splinter!") | ![Powered By Splinter](https://splinterhq.github.io/design/badges/powered-by-splinter.png "Feel free to use this badge if you use Splinter!") | ![Built With Splinter](https://splinterhq.github.io/design/badges/built-with-splinter.png "Feel free to use this badge if you use Splinter!")
 
 ## Why Splinter?
 Local Large Language Model (LLM) inference is currently choking on the "Socket and Lock" tax. Standard IPC tools and databases require heavy context switching, serialization, and kernel interrupts just to synchronize state. When you are generating text or evaluating semantic alignment at token speeds, that overhead isn't just a bottleneck — it's a wall.
