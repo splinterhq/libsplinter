@@ -73,5 +73,16 @@ Splinter: A Cooperative Userspace Hypervisor for Inference & Other Semantic Work
 Tim Post. https://splinterhq.github.io
 ```
 
-Attribution and the latest documentation live at
-[splinterhq.github.io](https://splinterhq.github.io).
+The latest documentation is always live at [Codeberg](https://codeberg.org/timthepost/libsplinter)
+for you to run locally with Deno/Node.
+
+---
+
+## Related Tools
+
+A separate `semsage` tool by the same author as Splinter helps orchestrate the
+sidecar pipeline. Use `semsage butler` (in-memory stores via `splinference`) or
+`semsage butlerp` (persistent stores via `splinferencep`) to bring up the sidecar
+embedder in the foreground to service `ingest` requests. These helpers do not
+alter Splinter's CLI; they reflect the manual setup steps for the sidecar
+pipeline (store creation/IPC/rails/signals) as documented in this guide.
