@@ -29,7 +29,7 @@ extern "C" {
 #define SPLINTER_MAGIC 0x534C4E54
 
 /** @brief Version of the splinter data format (not the library version). */
-#define SPLINTER_VER   4   /* was 3: header now carries the shard bid table */
+#define SPLINTER_VER   5   /* was 4: header now carries the metadata structure */
 /** @brief Maximum length of a key string, including null terminator. */
 #define SPLINTER_KEY_MAX        64
 /** @brief Nanoseconds per millisecond for time calculations. */
@@ -189,6 +189,36 @@ struct splinter_shard_bid {
 };
 
 /**
+ * @struct splinter_metadata
+ * @brief Defines any metadata statements or externel dependencies
+ *
+ * Sometimes we need external indices like Sqlite3 databases or a
+ * list of conditions the client should verify or preload in order
+ * to proceed.
+ *
+ * We do not define such protcols! Rather, we carve space in which
+ * they can exist intentionally as if they were planned from the
+ * beginning.
+ *
+ * Because this adds strings and stack caverns, it will soon be behind
+ * a build flag. Right now it's in use to better support breadboard
+ * motifs and modalities.
+ */
+
+struct splinter_metadata {
+    /** @brief what is this named? **/
+    char vendor_name[64];
+    /** @brief major, minor, patchlevel, build **/
+    uint8_t vendor_ver[4];
+    /** @brief A place to store a description (if any) or example of how the model should be queried. **/
+    char vendor_template[256];
+    /** @brief A place to store dependencies of some kind (could also be a list of other stores to load into memory) **/
+    char vendor_deps[1024];
+    /** @brief A place to store the vendor contact method/data */
+    char vendor_contact[128];
+};
+
+/**
  * @struct splinter_header
  * @brief Defines the header structure for the shared memory region.
  *
@@ -237,6 +267,9 @@ struct splinter_header {
     // Placed last so prior field offsets are undisturbed. The whole array is
     // 64-byte aligned (one fresh cache line) but records inside are packed.
     alignas(64) struct splinter_shard_bid shard_bids[SPLINTER_MAX_SHARDS];
+
+    // Finally, the meta table
+    alignas(64) struct splinter_metadata meta;
 };
 
 
@@ -301,6 +334,9 @@ typedef struct splinter_header_snapshot {
     /* Diagnostics: counts of parse failures reported by clients / harnesses */
     uint64_t parse_failures;
     uint64_t last_failure_epoch;
+
+    /** @brief Non-atomic copy of the store metadata. */
+    struct splinter_metadata meta;
 } splinter_header_snapshot_t;
 
 /**

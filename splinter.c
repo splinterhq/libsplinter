@@ -221,6 +221,9 @@ int splinter_create(const char *name_or_path, size_t slots, size_t max_value_sz)
     atomic_store_explicit(&H->parse_failures, 0, memory_order_relaxed);
     atomic_store_explicit(&H->last_failure_epoch, 0, memory_order_relaxed);
 
+    /* Metadata is reserved for clients and starts in the explicitly unset state. */
+    memset(&H->meta, 0, sizeof(H->meta));
+
     // Initialize event bus
     for (size_t m = 0; m < SPLINTER_EVENT_BUS_MASK_WORDS; m++)
         atomic_store_explicit(&H->event_bus.dirty_mask[m], 0, memory_order_relaxed);
@@ -588,6 +591,7 @@ int splinter_get_header_snapshot(splinter_header_snapshot_t *snapshot) {
     snapshot->epoch = atomic_load_explicit(&H->epoch, memory_order_acquire);
     snapshot->parse_failures = atomic_load_explicit(&H->parse_failures, memory_order_relaxed);
     snapshot->last_failure_epoch = atomic_load_explicit(&H->last_failure_epoch, memory_order_relaxed);
+    memcpy(&snapshot->meta, &H->meta, sizeof(snapshot->meta));
     return 0;
 }
 

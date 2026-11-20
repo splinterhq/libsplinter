@@ -13,6 +13,29 @@
 
 static const char *modname = "config";
 
+static const char *metadata_string(const char *value) {
+    return value[0] != '\0' ? value : "unset";
+}
+
+static void show_metadata(const struct splinter_metadata *meta) {
+    int version_unset = meta->vendor_ver[0] == 0 &&
+                       meta->vendor_ver[1] == 0 &&
+                       meta->vendor_ver[2] == 0 &&
+                       meta->vendor_ver[3] == 0;
+
+    printf("vendor_name: %s\n", metadata_string(meta->vendor_name));
+    if (version_unset) {
+        puts("vendor_ver:  unset");
+    } else {
+        printf("vendor_ver:  %u.%u.%u.%u\n",
+               meta->vendor_ver[0], meta->vendor_ver[1],
+               meta->vendor_ver[2], meta->vendor_ver[3]);
+    }
+    printf("vendor_template: %s\n", metadata_string(meta->vendor_template));
+    printf("vendor_deps: %s\n", metadata_string(meta->vendor_deps));
+    printf("vendor_contact: %s\n", metadata_string(meta->vendor_contact));
+}
+
 void help_cmd_config(unsigned int level) {
     (void) level;
     printf("Usage: %s\n       %s [feature_flag] [flag_value]\n", modname, modname);
@@ -33,6 +56,7 @@ static void show_bus_config(void) {
     printf("max_val_sz:  %u\n", snap.max_val_sz);
     printf("epoch:       %lu\n", snap.epoch);
     printf("auto_scrub : %u\n", (snap.core_flags & SPL_SYS_AUTO_SCRUB) == 1 ? 1 : 0);
+    show_metadata(&snap.meta);
     puts("");
     
     return;
