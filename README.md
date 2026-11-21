@@ -169,7 +169,7 @@ Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull req
 
 Splinter is open source because transparent, text-driven governance and systemic bias auditing should be fundamental infrastructure, not a locked enterprise feature.
 
-It will not become proprietary, though forks to allow for broader licensing through the Free Software ecosystem are being considered.
+It will not become proprietary. Forks to allow for broader licensing through the Free Software ecosystem are being considered so code reciprocity can also still work one-way.
 
 ## License
 
