@@ -78,12 +78,12 @@ endif()
 add_compile_options(-O3 -Wall -Wextra -D_GNU_SOURCE -fPIC)
 
 # Resolve install dirs early so CMAKE_INSTALL_FULL_LIBDIR is available before
-# target creation. This lets us bake the install RPATH into binaries at build
-# time via BUILD_WITH_INSTALL_RPATH, avoiding the patchelf dependency that
-# cmake's RPATH_CHANGE file() command requires on ELF platforms.
+# target creation. Build-tree binaries must use the libraries built alongside
+# them; the install RPATH is only for installed binaries.
 include(GNUInstallDirs)
 set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
-set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+set(CMAKE_BUILD_RPATH "${CMAKE_BINARY_DIR}")
+set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
 
 if(WITH_EMBEDDINGS)
     add_definitions(-DSPLINTER_EMBEDDINGS)
