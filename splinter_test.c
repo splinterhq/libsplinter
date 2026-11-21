@@ -166,6 +166,21 @@ int main(void) {
   TEST("epoch greater than zero", snap.epoch > 0);
   TEST("auto_mopping is really off", (snap.core_flags & SPL_SYS_AUTO_SCRUB) == 0 ? 1 : 0);
   TEST("slots are non-zero", snap.slots > 0);
+
+  struct splinter_metadata metadata = { 0 };
+  snprintf(metadata.vendor_name, sizeof(metadata.vendor_name), "test-vendor");
+  metadata.vendor_ver[0] = 1;
+  metadata.vendor_ver[1] = 2;
+  metadata.vendor_ver[2] = 3;
+  metadata.vendor_ver[3] = 4;
+  snprintf(metadata.vendor_template, sizeof(metadata.vendor_template), "query template");
+  snprintf(metadata.vendor_deps, sizeof(metadata.vendor_deps), "dependency list");
+  snprintf(metadata.vendor_contact, sizeof(metadata.vendor_contact), "test@example.com");
+  TEST("update header metadata", splinter_update_metadata(metadata) == 0);
+  splinter_header_snapshot_t metadata_snap = { 0 };
+  TEST("updated metadata matches",
+       splinter_get_header_snapshot(&metadata_snap) == 0 &&
+       memcmp(&metadata_snap.meta, &metadata, sizeof(metadata)) == 0);
   
   splinter_slot_snapshot_t snap1 = { 0 };
   TEST("create header snapshot key", splinter_set("header_snap", "hello", 5) == 0);
@@ -770,4 +785,3 @@ TEST("store actually closed", splinter_get_header_snapshot(&closed) != 0);
   
   return (passed == total) ? 0 : 1;
 }
-

@@ -595,6 +595,16 @@ int splinter_get_header_snapshot(splinter_header_snapshot_t *snapshot) {
     return 0;
 }
 
+int splinter_update_metadata(struct splinter_metadata metadata) {
+    if (!H) {
+        errno = ENODEV;
+        return -1;
+    }
+
+    memcpy(&H->meta, &metadata, sizeof(H->meta));
+    return 0;
+}
+
 int splinter_get_slot_snapshot(const char *key, splinter_slot_snapshot_t *snapshot) {
     if (!H || !key || !snapshot) return -2;
     uint64_t h = fnv1a(key);

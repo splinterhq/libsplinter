@@ -216,6 +216,8 @@ struct splinter_metadata {
     char vendor_deps[1024];
     /** @brief A place to store the vendor contact method/data */
     char vendor_contact[128];
+    /** @brief Reserved for general purposes. 3k is our ceiling for this structure. Reduce as-needed to add whatever else is needed **/
+    const char res_gp[1568];
 };
 
 /**
@@ -346,6 +348,13 @@ typedef struct splinter_header_snapshot {
  * @return -1 on failure, 0 on success.
  */
 int splinter_get_header_snapshot(splinter_header_snapshot_t *snapshot);
+
+/**
+ * @brief Replace the metadata stored in the current store header.
+ * @param metadata Metadata values to copy into the shared header.
+ * @return 0 on success, -1 if no store is mapped (errno is set).
+ */
+int splinter_update_metadata(struct splinter_metadata metadata);
 
 /**
  * @structure splinter_slot_snapshot
