@@ -1,8 +1,15 @@
-# Splinter — A Cooperative Userspace (Type-II) Hypervisor that provides Inference, KV, Vectors, Graph & Governance in the same memory lane as the CPU socket.
+# Splinter: The "Semantic Breadboard" powering [The Foreshock Project](https://foreshock.io)
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
 
+It can function from anything as simple as an insanely fast graphed vector database, or a cache layer, an IPC pipeline, edge inference rockstar or the backing file format for your next mathematical model. It's vector play-putty for people who need things that think outside the box in terms of speed.
+
+15 Million ops/second MRMW on weak memory models lock-free and socketless; Redis does around 120k. It's not a replacement, it just enables different kinds of things. And when you're done, you can load it again with `mmap()` :).
+
 ## Why Splinter?
+
+Aside from the obvious: capturing a huge volume of vectors straight to L3 cache and RAM in nice ordered sets, which was its original purpose that grew into what's now a curiously fast semantic backplane.
+
 Local Large Language Model (LLM) inference is currently choking on the "Socket and Lock" tax. Standard IPC tools and databases require heavy context switching, serialization, and kernel interrupts just to synchronize state. When you are generating text or evaluating semantic alignment at token speeds, that overhead isn't just a bottleneck — it's a wall.
 
 Splinter dismantles that wall. It is a lock-free, cooperative userspace hypervisor built from the ground up for strict mechanical sympathy with modern CPU cache hierarchies (x86_64, ARM, and RISC). It puts your governance, your vector storage, and your inference engine in the exact same physical memory lane.
@@ -10,6 +17,8 @@ Splinter dismantles that wall. It is a lock-free, cooperative userspace hypervis
 Think of Splinter as a **semantic breadboard**: a passive, shared-memory manifold where thousands of context or classification windows for multimodal inference run simultaneously with 100% non-blocking throughput. There is no central arbiter, no socket, and no copy — reads and writes happen at L3 cache speeds, directly on the hardware bus.
 
 If this is your first stop, you're welcome here. Splinter is open source, actively researched, and built in the open. Whether you want to embed the library, drive the CLI, extend the toolchain, or just understand how a lock-free shared-memory substrate holds together, there's a place for you. See [**Collaborating**](#collaborating) below.
+
+Splinter is there for people who need something different *right now* and don't have time to chase it. Go [look at the slot structure yourself](https://codeberg.org/timthepost/libsplinter/src/commit/9ba1da56c4e1bdb32b73c38d08099b6650de670a/splinter.h#L253) and you'll see exactly what we mean.
 
 ## Quick Install
 
