@@ -219,7 +219,7 @@ struct splinter_metadata {
     /** @brief A place to store the vendor contact method/data  E.g. email / link / discord link */
     char vendor_contact[128];
     /** @brief Reserved for general use. 3k max for this. Reduce to add whatever else is needed **/
-    const char res_gp[1536];
+    char res_gp[1536];
 };
 
 /**
