@@ -16,7 +16,7 @@ present when their feature was compiled in.
 
 - [use](splinterctl_use.md) — select a store to be the current store.
 - [init](splinterctl_init.md) — create a store with default or specific geometry.
-- [config](splinterctl_config.md) — display bus settings or set a bus feature flag.
+- [config](splinterctl_config.md) — display bus settings, scrubbing mode, and vendor metadata; update configuration.
 - [caps](splinterctl_caps.md) — print version, build, and compiled-in feature flags.
 
 ### Reading & Inspection

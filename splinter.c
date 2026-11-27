@@ -223,6 +223,9 @@ int splinter_create(const char *name_or_path, size_t slots, size_t max_value_sz)
 
     /* Metadata is reserved for clients and starts in the explicitly unset state. */
     memset(&H->meta, 0, sizeof(H->meta));
+    /* Keep the string fields explicitly NUL-terminated for a fresh store. */
+    H->meta.vendor_name[0] = '\0';
+    H->meta.vendor_prefix[0] = '\0';
 
     // Initialize event bus
     for (size_t m = 0; m < SPLINTER_EVENT_BUS_MASK_WORDS; m++)

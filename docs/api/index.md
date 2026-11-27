@@ -2,7 +2,7 @@
 title: "API Reference"
 nav_order: 1
 date: 2026-06-30
-updated: 2026-06-30
+updated: 2026-11-24
 ---
 
 ## Splinter API Reference Index
@@ -20,6 +20,8 @@ risk topology that govern all of these.
 - [splinter_create_or_open](splinter_create_or_open.md) — create, or open if it already exists.
 - [splinter_close](splinter_close.md) — close the store and unmap shared memory.
 - [splinter_get_header_snapshot](splinter_get_header_snapshot.md) — copy the header (geometry/metadata) for safe inspection.
+- [splinter_metadata](splinter_metadata.md) — shared vendor metadata structure.
+- [splinter_update_metadata](splinter_update_metadata.md) — replace the store's vendor metadata.
 
 ### Key/Value Operations
 

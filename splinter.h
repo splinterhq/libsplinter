@@ -206,18 +206,20 @@ struct splinter_shard_bid {
  */
 
 struct splinter_metadata {
-    /** @brief what is this named? **/
+    /** @brief what is this named? E.g. Foomatic Wondermodel **/
     char vendor_name[64];
-    /** @brief major, minor, patchlevel, build **/
+    /** @brief what is the vendor prefix? E.g. foo_ (determines semsage staging) **/
+    char vendor_prefix[32];
+    /** @brief major, minor, patchlevel, build - E.g 1.2.3.4 **/
     uint8_t vendor_ver[4];
     /** @brief A place to store a description (if any) or example of how the model should be queried. **/
     char vendor_template[256];
-    /** @brief A place to store dependencies of some kind (could also be a list of other stores to load into memory) **/
+    /** @brief A place to store dependencies of some kind **/
     char vendor_deps[1024];
-    /** @brief A place to store the vendor contact method/data */
+    /** @brief A place to store the vendor contact method/data  E.g. email / link / discord link */
     char vendor_contact[128];
-    /** @brief Reserved for general purposes. 3k is our ceiling for this structure. Reduce as-needed to add whatever else is needed **/
-    const char res_gp[1568];
+    /** @brief Reserved for general use. 3k max for this. Reduce to add whatever else is needed **/
+    const char res_gp[1536];
 };
 
 /**
