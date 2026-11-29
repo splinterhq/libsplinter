@@ -32,6 +32,7 @@ that opens the store. Newly created stores initialize all fields as unset.
 | `vendor_template` | string, 255 characters | Description or example query template. |
 | `vendor_deps` | string, 1023 characters | Dependencies, indexes, or other required resources. |
 | `vendor_contact` | string, 127 characters | Contact information, such as an email address or URL. |
+| `res_gp` | string, 1535 characters | Reserved general-purpose metadata space. |
 
 String values must fit within the stated limit so that a terminating NUL byte
 can be stored. An empty string clears a string field. Version components are
@@ -55,6 +56,8 @@ vendor_ver:  unset
 vendor_template: unset
 vendor_deps: unset
 vendor_contact: unset
+res_gp: unset
+res_gp_size: 1536
 ```
 
 **Shell:**

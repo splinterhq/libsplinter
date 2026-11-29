@@ -76,6 +76,9 @@ static int set_metadata_field(struct splinter_metadata *meta,
     } else if (strcmp(field, "vendor_template") == 0) {
         destination = meta->vendor_template;
         capacity = sizeof(meta->vendor_template);
+    } else if (strcmp(field, "res_gp") == 0) {
+        destination = meta->res_gp;
+        capacity = sizeof(meta->res_gp);
     } else {
         int index = metadata_version_index(field);
         uint8_t version;
@@ -109,6 +112,8 @@ static int show_metadata_field(const struct splinter_metadata *meta,
         puts(metadata_string(meta->vendor_deps));
     } else if (strcmp(field, "vendor_template") == 0) {
         puts(metadata_string(meta->vendor_template));
+    } else if (strcmp(field, "res_gp") == 0) {
+        puts(metadata_string(meta->res_gp));
     } else {
         int index = metadata_version_index(field);
         if (index < 0) {
@@ -138,6 +143,8 @@ static void show_metadata(const struct splinter_metadata *meta) {
     printf("vendor_template: %s\n", metadata_string(meta->vendor_template));
     printf("vendor_deps: %s\n", metadata_string(meta->vendor_deps));
     printf("vendor_contact: %s\n", metadata_string(meta->vendor_contact));
+    printf("res_gp: %s\n", metadata_string(meta->res_gp));
+    printf("res_gp_size: %zu\n", sizeof(meta->res_gp));
 }
 
 void help_cmd_config(unsigned int level) {
@@ -146,7 +153,7 @@ void help_cmd_config(unsigned int level) {
     printf("If no other arguments are given, %s displays the current bus settings.\n", modname);
     printf("Supported flags:\n");
     printf("\t\"av\" -> 0, 1 or 2\n");
-    printf("\t\"set\"/\"get\" -> vendor_name, vendor_prefix, vendor_ver.1-4, vendor_template, vendor_deps, vendor_contact\n\n");
+    printf("\t\"set\"/\"get\" -> vendor_name, vendor_prefix, vendor_ver.1-4, vendor_template, vendor_deps, vendor_contact, res_gp\n\n");
     return;
 }
 
