@@ -3,7 +3,7 @@
 #ifndef BUILD_H
 #define BUILD_H
 
-#define SPLINTER_BUILD "5b5813d"
+#define SPLINTER_BUILD "b9d5d68"
 
 #endif /* BUILD_H */
 
