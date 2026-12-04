@@ -172,12 +172,36 @@ Contributions of every kind are genuinely welcome — code, docs, benchmarks, bi
 
 Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull request. **One important note on pace:** the maintainer is a brain-cancer survivor doing active research, so PRs may surge forward and then go quiet for a week or more. That's normal here. The maintainer isn't reachable via chat or social platforms (including Discord) — Codeberg issues and pull requests are the way in. It's nothing personal; it's just how the work gets done well.
 
-## Governance and Open-Source Commitment
+## Governance, Free Software & Open-Source Commitments
 
-Splinter is open source because transparent, text-driven governance and systemic bias auditing should be fundamental infrastructure, not a locked enterprise feature.
+### A Brief Background
 
-It will not become proprietary. Forks to allow for broader licensing through the Free Software ecosystem are being considered so code reciprocity can also still work one-way.
+There is no 'thing' as a completely free embedder; even the models that release their weights, corpus and build scripts / etc completely still have some lingering issues around things like:
+
+ - Non-free content licenses still applying to small, scattered parts of the corpus
+ - Research-only licenses covering small parts of the encoding/tokenization sequence
+ - Dependency conflicts (non-free dependencies are installed through building)
+
+Most of these things are _technically_ easy to solve except for one big one: the lack of a completely 'free' (as in you can use it to train whatever you want) corpus that doesn't discriminate, as well as other tokenizer library components that might still be under research-only licenses. The software is the easiest part to solve. The corpus, not so easy, and even existing "free" sets created to reproduce Llama models don't have proper licensing or attribution.
+
+This really gets in the way of GPL3 code that requires BERT models to function.
+
+### Open Source Commitment
+
+We will continue to maintian Splinter just as it is, however, it will be evolving around the needs of [The Foreshock Project](https://foreshock.io) and not as much general-use. Most development going forward will be around getting RDMA working easily, adding post-quant row-level encryption with remote secret server support (such as [OpenBao](https://openbao.org/)), as well as extending the built-in Lua capabilities and SIMD handling via WasmEdge. 
+
+### Free Software Commitment
+
+We will continue to maintain **Libshiver** (_Shiver_) as a conservative fork of Libsplinter (Splinter) that:
+
+ - Does not encourage external embedders (we will eventually be releasing our own to fill this gap, we hope!)
+ - Links against `libreadline()` instead of vendoring linenoise like we do
+ - Removes CLI commands that make sense only when embedders are present
+
+This means we'll continue to re-release updates (with the same treatment) to keep the GPL3 fork in step with the parent, including any security updates (it uses `mmap()` so it's not really that kind of surface - however any other file is governed is how Splinter/Shiver are governed).
+
+We will also move to GNU build/lib tools for this fork (the author is fine with CMake and GNU Autotools and loves M4).
 
 ## License
 
-Apache 2.0 (MIT available on request). See `LICENSE.txt`.
+Apache 2.0 (MIT available on request). See `LICENSE.txt`. A GPL3+ Fork of all the base components reconfigured to use readline and no default additional install helpers is in-progress.
