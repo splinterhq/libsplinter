@@ -2,7 +2,14 @@
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
 
-It can function from anything as simple as an insanely fast graphed vector database, or a cache layer, an IPC pipeline, edge inference rockstar or the backing file format for your next mathematical model. It's vector play-putty for people who need things that think outside the box in terms of speed.
+It can function as:
+
+ - A simple, _extremely_ fast graphed vector database (surpasses Redis in speed for local/RDMA workloads),
+ - A cache layer, where you implement TTL/LRU as you wish in your own sidecar logic,
+ - An IPC pipeline that's published to subscribers with a very elegant Linux (kernel) `eventfd()` interface,
+ - An edge inference engine (easily handles completion or embedding CPU-bound workloads as well as SIMD/WASM),
+ - The backing file format for your next mathematical model; it can ingest 15 million vectors/second on modest i3 hardware,
+ - It is hackable, persistent if you want it to be, is self-contained and is extremely research-friendly.
 
 15 Million ops/second MRMW on weak memory models lock-free and socketless; Redis does around 120k. It's not a replacement, it just enables different kinds of things. And when you're done, you can load it again with `mmap()` :).
 
@@ -22,7 +29,7 @@ Splinter is there for people who need something different *right now* and don't 
 
 ## Quick Install
 
-On **Debian / Ubuntu** (and derivatives), the Big Bang installer builds and installs the full semantic stack (Splinter with embeddings, llama.cpp, and Lua) from source. This will install all OS package dependencies needed to build splinter and its dependencies from source (takes ~15 minutes on average systems):
+On **Debian / Ubuntu GNU/Linux** (and derivatives), the Big Bang installer builds and installs the full semantic stack (Splinter with embeddings, llama.cpp, and Lua) from source. This will install all OS package dependencies needed to build splinter and its dependencies from source (takes ~15 minutes on average systems):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/splinterhq/libsplinter/main/scripts/bigbang.sh | bash
@@ -165,12 +172,36 @@ Contributions of every kind are genuinely welcome — code, docs, benchmarks, bi
 
 Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull request. **One important note on pace:** the maintainer is a brain-cancer survivor doing active research, so PRs may surge forward and then go quiet for a week or more. That's normal here. The maintainer isn't reachable via chat or social platforms (including Discord) — Codeberg issues and pull requests are the way in. It's nothing personal; it's just how the work gets done well.
 
-## Governance and Open-Source Commitment
+## Governance, Free Software & Open-Source Commitments
 
-Splinter is open source because transparent, text-driven governance and systemic bias auditing should be fundamental infrastructure, not a locked enterprise feature.
+### A Brief Background
 
-It will not become proprietary. Forks to allow for broader licensing through the Free Software ecosystem are being considered so code reciprocity can also still work one-way.
+There is no 'thing' as a completely free embedder; even the models that release their weights, corpus and build scripts / etc completely still have some lingering issues around things like:
+
+ - Non-free content licenses still applying to small, scattered parts of the corpus
+ - Research-only licenses covering small parts of the encoding/tokenization sequence
+ - Dependency conflicts (non-free dependencies are installed through building)
+
+Most of these things are _technically_ easy to solve except for one big one: the lack of a completely 'free' (as in you can use it to train whatever you want) corpus that doesn't discriminate, as well as other tokenizer library components that might still be under research-only licenses. The software is the easiest part to solve. The corpus, not so easy, and even existing "free" sets created to reproduce Llama models don't have proper licensing or attribution.
+
+This really gets in the way of GPL3 code that requires BERT models to function.
+
+### Open Source Commitment
+
+We will continue to maintian Splinter just as it is, however, it will be evolving around the needs of [The Foreshock Project](https://foreshock.io) and not as much general-use. Most development going forward will be around getting RDMA working easily, adding post-quant row-level encryption with remote secret server support (such as [OpenBao](https://openbao.org/)), as well as extending the built-in Lua capabilities and SIMD handling via WasmEdge. 
+
+### Free Software Commitment
+
+We will continue to maintain **Libshiver** (_Shiver_) as a conservative fork of Libsplinter (Splinter) that:
+
+ - Does not encourage external embedders (we will eventually be releasing our own to fill this gap, we hope!)
+ - Links against `libreadline()` instead of vendoring linenoise like we do
+ - Removes CLI commands that make sense only when embedders are present
+
+This means we'll continue to re-release updates (with the same treatment) to keep the GPL3 fork in step with the parent, including any security updates (it uses `mmap()` so it's not really that kind of surface - however any other file is governed is how Splinter/Shiver are governed).
+
+We will also move to GNU build/lib tools for this fork (the author is fine with CMake and GNU Autotools and loves M4).
 
 ## License
 
-Apache 2.0 (MIT available on request). See `LICENSE.txt`.
+Apache 2.0 (MIT available on request). See `LICENSE.txt`. A GPL3+ Fork of all the base components reconfigured to use readline and no default additional install helpers is in-progress.
