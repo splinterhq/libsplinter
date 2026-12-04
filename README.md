@@ -2,7 +2,14 @@
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
 
-It can function from anything as simple as an insanely fast graphed vector database, or a cache layer, an IPC pipeline, edge inference rockstar or the backing file format for your next mathematical model. It's vector play-putty for people who need things that think outside the box in terms of speed.
+It can function as:
+
+ - A simple, _extremely_ fast graphed vector database (surpasses Redis in speed for local/RDMA workloads),
+ - A cache layer, where you implement TTL/LRU as you wish in your own sidecar logic,
+ - An IPC pipeline that's published to subscribers with a very elegant Linux (kernel) `eventfd()` interface,
+ - An edge inference engine (easily handles completion or embedding CPU-bound workloads as well as SIMD/WASM),
+ - The backing file format for your next mathematical model; it can ingest 15 million vectors/second on modest i3 hardware,
+ - It is hackable, persistent if you want it to be, is self-contained and is extremely research-friendly.
 
 15 Million ops/second MRMW on weak memory models lock-free and socketless; Redis does around 120k. It's not a replacement, it just enables different kinds of things. And when you're done, you can load it again with `mmap()` :).
 
@@ -22,7 +29,7 @@ Splinter is there for people who need something different *right now* and don't 
 
 ## Quick Install
 
-On **Debian / Ubuntu** (and derivatives), the Big Bang installer builds and installs the full semantic stack (Splinter with embeddings, llama.cpp, and Lua) from source. This will install all OS package dependencies needed to build splinter and its dependencies from source (takes ~15 minutes on average systems):
+On **Debian / Ubuntu GNU/Linux** (and derivatives), the Big Bang installer builds and installs the full semantic stack (Splinter with embeddings, llama.cpp, and Lua) from source. This will install all OS package dependencies needed to build splinter and its dependencies from source (takes ~15 minutes on average systems):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/splinterhq/libsplinter/main/scripts/bigbang.sh | bash
