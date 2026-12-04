@@ -6,8 +6,6 @@
  *
  * This header defines the public functions for creating, opening, interacting
  * with, and closing a splinter store.
- * 
- * https://splinterhq.github.io for docs
  */
 
 #ifndef SPLINTER_H

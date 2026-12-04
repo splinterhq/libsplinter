@@ -133,7 +133,7 @@ make
 sudo -E make install
 ```
 
-`make tests` runs the unit suite under Valgrind if it's installed on your system. See `splinter_chi_sao` for the collision-resolution benchmarks. There's a deeper architectural treatment in `splinter_thesis.pdf`, and full API docs live at <https://splinterhq.github.io>.
+`make tests` runs the unit suite under Valgrind if it's installed on your system. See `splinter_chi_sao` for the collision-resolution benchmarks. There's a deeper architectural treatment in `splinter_thesis.pdf`.
 
 ## Performance Under Fire
 

@@ -70,7 +70,7 @@ If Splinter is useful in your work or research, please cite it:
 
 ```
 Splinter: A Cooperative Userspace Hypervisor for Inference & Other Semantic Workloads.
-Tim Post. https://splinterhq.github.io
+Tim Post. http://127.0.0.1
 ```
 
 The latest documentation is always live at [Codeberg](https://codeberg.org/timthepost/libsplinter)

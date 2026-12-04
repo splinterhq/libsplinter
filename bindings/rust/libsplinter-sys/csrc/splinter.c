@@ -11,7 +11,6 @@
  * local Large Language Model (LLM) runtimes.
  * 
  * You can use it like semantic "breadboard" - Have a good time!
- * https://splinterhq.github.io for docs
  * 
  * A note on variable naming choice: 
  * Single letter / globals are specific (H for header, S for the slot array, etc)

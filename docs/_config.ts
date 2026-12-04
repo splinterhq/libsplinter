@@ -3,7 +3,7 @@ import theme from "theme/mod.ts";
 import plugins from "./_plugins.ts";
 
 const site = lume({
-    location: new URL("https://splinterhq.github.io"),
+    location: new URL("http://127.0.0.1"),
 });
 
 site.use(theme());
