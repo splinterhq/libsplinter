@@ -281,16 +281,43 @@ static uint64_t process_completion(
     // Decode loop
     uint64_t tick_start = splinter_now();
 
-    // Prefill the prompt
-    llama_batch batch = llama_batch_get_one(tokens.data(), n_tokens);
-    if (llama_decode(ctx, batch) != 0) {
-        debug_post(std::string("[splainference][ERROR]: Prefill decode failed for key: ") + key);
+    // Prefill the prompt. The extended batch API requires explicit positions
+    // and output flags: without them every token lands at position 0 and the
+    // sampler has no logits to read. Reuse this single batch for the per-token
+    // decode steps below.
+    llama_memory_t kv_mem = llama_get_memory(ctx);
+    llama_pos n_past = llama_memory_seq_pos_max(kv_mem, 0) + 1; // 0 on a cleared cache
+
+    llama_batch_ext_ptr batch(llama_batch_ext_init(ctx));
+    const char * prefill_err = nullptr;
+
+    for (int32_t i = 0; i < n_tokens; ++i) {
+        const int32_t idx = llama_batch_ext_add_token(batch.get(), 0, tokens[i]);
+        if (idx < 0) {
+            prefill_err = "Prefill batch add failed (prompt exceeds n_batch)";
+            break;
+        }
+        const llama_pos pos = n_past + i;
+        llama_batch_ext_set_pos(batch.get(), idx, &pos);
+    }
+
+    if (!prefill_err) {
+        llama_batch_ext_set_output_logits(batch.get(), n_tokens - 1, true);
+        if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) {
+            prefill_err = "Prefill decode failed";
+        }
+    }
+
+    if (prefill_err) {
+        debug_post(std::string("[splainference][ERROR]: ") + prefill_err + " for key: " + key);
         llama_sampler_free(slotSampler);
         splinter_unset_label(key, SPLAIN_LABEL_SERVICING);
         splinter_set_label(key,   SPLAIN_LABEL_READY);
         splinter_bump_slot(key);
         return 0;
     }
+
+    n_past += n_tokens;
 
     // Get slot geometry so we know when to stop appending
     splinter_header_snapshot_t hdr = {};
@@ -323,11 +350,19 @@ static uint64_t process_completion(
         token_run++;
 
         // Accept the token into the KV cache
-        llama_batch single = llama_batch_get_one(&new_token, 1);
-        if (llama_decode(ctx, single) != 0) {
+        llama_batch_ext_clear(batch.get());
+        const int32_t idx = llama_batch_ext_add_token(batch.get(), 0, new_token);
+        if (idx < 0) {
+            debug_post(std::string("[splainference][WARN]: Decode step batch add failed, stopping early: ") + key);
+            break;
+        }
+        llama_batch_ext_set_pos(batch.get(), idx, &n_past);
+        llama_batch_ext_set_output_logits(batch.get(), idx, true);
+        if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) {
             debug_post(std::string("[splainference][WARN]: Decode step failed, stopping early: ") + key);
             break;
         }
+        ++n_past;
 
         // Flush at word boundary or fallback max
         bool flush = is_word_boundary(piece) || (token_run >= SPLAIN_TOKEN_FLUSH_MAX);

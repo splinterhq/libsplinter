@@ -81,11 +81,11 @@ static bool vector_training = false;
 #define WAITING_LABEL 0x40ULL
 
 // Bloom label stamped on a slot whose VARTEXT value tokenizes to more than the
-// model's context window. We can't embed an oversized sequence (llama_decode
-// would abort), so instead of throwing we zero the vector, overwrite the value
-// with a human-readable diagnostic, and raise this bit. The client is expected
-// to notice the zeroed vector, test for this bloom, and finally read the value
-// to learn the limit and when/where it was hit.
+// model's context window. We can't embed an oversized sequence (a single
+// decode would abort), so instead of throwing we zero the vector, overwrite
+// the value with a human-readable diagnostic, and raise this bit. The client is
+// expected to notice the zeroed vector, test for this bloom, and finally read
+// the value to learn the limit and when/where it was hit.
 #define CONTEXT_EXCEEDED_LABEL 0x80ULL
 
 // Upper bound on the keys[] array we hand to splinter_list(). We size the array
@@ -222,7 +222,7 @@ uint64_t process_key(const char* key, llama_context* ctx, const llama_vocab* voc
 
     // Guard against an oversized sequence. n_ctx == n_batch == n_ubatch here
     // (all pinned to the trained context in main()), so a value tokenizing past
-    // n_ctx can't be decoded in one batch — llama_decode would abort the process.
+    // n_ctx can't be decoded in one batch — the decoder would abort the process.
     // Instead of letting that throw, stamp the slot with the context-exceeded
     // marker and report it as serviced.
     const uint32_t n_ctx = llama_n_ctx(ctx);
@@ -240,10 +240,27 @@ uint64_t process_key(const char* key, llama_context* ctx, const llama_vocab* voc
     // contaminating the pooled embedding. Without this, the vector for a given
     // text depends on what was decoded before it (processing order / history),
     // so the same text yields different vectors run-to-run.
-    llama_memory_seq_rm(llama_get_memory(ctx), 0, -1, -1);
+    llama_memory_t mem = llama_get_memory(ctx);
+    llama_memory_seq_rm(mem, 0, -1, -1);
 
-    llama_batch batch = llama_batch_get_one(tokens.data(), n_tokens);
-    if (llama_decode(ctx, batch) != 0) {
+    // The extended batch API does not track positions for us and does not infer
+    // which entries should produce outputs. Set both explicitly: position 0 is
+    // wrong for every token but the first, and an embeddings context overrides
+    // missing output flags (with a warning) but relies on them being sane.
+    llama_batch_ext_ptr batch(llama_batch_ext_init(ctx));
+    const llama_pos pos0 = llama_memory_seq_pos_max(mem, 0) + 1; // 0 after seq_rm
+
+    for (int32_t i = 0; i < n_tokens; ++i) {
+        const int32_t idx = llama_batch_ext_add_token(batch.get(), 0, tokens[i]);
+        if (idx < 0) {
+            return 0;
+        }
+        const llama_pos pos = pos0 + i;
+        llama_batch_ext_set_pos(batch.get(), idx, &pos);
+        llama_batch_ext_set_output_embd(batch.get(), idx, true);
+    }
+
+    if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) {
         return 0;
     }
 
