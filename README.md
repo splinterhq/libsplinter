@@ -1,4 +1,4 @@
-# Splinter: The "Semantic Breadboard" powering [The Foreshock Project](https://foreshock.io)
+# Splinter: The "Semantic Breadboard" powering [SemSage](https://GitHub.com/splinterhq/semsage)
 
 Welcome! Splinter doesn't quite have a reference point that describes the class of tool it belongs to; it does quite a few remarkable things. To understand it, we have to _quickly_ and _briefly_ touch on why it was created. It's affectionately called "semantic breadboard" by people that build agentic AI systems with it, but its uses are far more vast.
 
