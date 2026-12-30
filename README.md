@@ -25,7 +25,7 @@ Think of Splinter as a **semantic breadboard**: a passive, shared-memory manifol
 
 If this is your first stop, you're welcome here. Splinter is open source, actively researched, and built in the open. Whether you want to embed the library, drive the CLI, extend the toolchain, or just understand how a lock-free shared-memory substrate holds together, there's a place for you. See [**Collaborating**](#collaborating) below.
 
-Splinter is there for people who need something different *right now* and don't have time to chase it. Go [look at the slot structure yourself](https://codeberg.org/timthepost/libsplinter/src/commit/9ba1da56c4e1bdb32b73c38d08099b6650de670a/splinter.h#L253) and you'll see exactly what we mean.
+Splinter is there for people who need something different *right now* and don't have time to chase it. Go [look at the slot structure yourself](https://github.com/splinterhq/libsplinter/src/commit/9ba1da56c4e1bdb32b73c38d08099b6650de670a/splinter.h#L253) and you'll see exactly what we mean.
 
 ## Quick Install
 
