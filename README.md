@@ -176,15 +176,18 @@ Please read `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` before opening a pull req
 
 ### A Brief Background
 
-There is no 'thing' as a completely free embedder; even the models that release their weights, corpus and build scripts / etc completely still have some lingering issues around things like:
+There is no 'thing' as a completely free embedder; even the models that release their weights, corpus and build scripts still have some lingering issues around things like:
 
  - Non-free content licenses still applying to small, scattered parts of the corpus
- - Research-only licenses covering small parts of the encoding/tokenization sequence
- - Dependency conflicts (non-free dependencies are installed through building)
+ - Research-only licenses covering small parts of the encoding/tokenization components
+ - There can't be any additional access needed to get to the training materials (This is not the case anywhere right now).
+ - Things I forgot to mention
 
-Most of these things are _technically_ easy to solve except for one big one: the lack of a completely 'free' (as in you can use it to train whatever you want) corpus that doesn't discriminate, as well as other tokenizer library components that might still be under research-only licenses. The software is the easiest part to solve. The corpus, not so easy, and even existing "free" sets created to reproduce Llama models don't have proper licensing or attribution.
+Most of these things are _technically_ easy to solve except for one big one: the lack of a completely 'free' (as in you can use it to train whatever you want) corpus that doesn't discriminate, as well as other tokenization and encoding components that might still be encumbered by multiple problems. It's a minefield for a hobbyist to try.
 
-This really gets in the way of GPL3 code that requires BERT models to function.
+The FSF will not recommend or endorse software that leads folks to exactly these kinds of problems, so 
+they would have very little interest in Splinter right now. Not for technical reasons, it's just covered
+in problems they can't get around.
 
 ### Open Source Commitment
 
