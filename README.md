@@ -8,7 +8,7 @@ It can function as:
  - A cache layer, where you implement TTL/LRU as you wish in your own sidecar logic,
  - An IPC pipeline that's published to subscribers with a very elegant Linux (kernel) `eventfd()` interface,
  - An edge inference engine (easily handles completion or embedding CPU-bound workloads as well as SIMD/WASM),
- - The backing file format for your next mathematical model; it can ingest 15 million vectors/second on modest i3 hardware,
+ - The backing file format for your next model; it can ingest 15 million vectors/second on modest i3 hardware,
  - It is hackable, persistent if you want it to be, is self-contained and is extremely research-friendly.
 
 15 Million ops/second MRMW on weak memory models lock-free and socketless; Redis does around 120k. It's not a replacement, it just enables different kinds of things. And when you're done, you can load it again with `mmap()` :).
@@ -188,19 +188,11 @@ This really gets in the way of GPL3 code that requires BERT models to function.
 
 ### Open Source Commitment
 
-We will continue to maintian Splinter just as it is, however, it will be evolving around the needs of [The Foreshock Project](https://foreshock.io) and not as much general-use. Most development going forward will be around getting RDMA working easily, adding post-quant row-level encryption with remote secret server support (such as [OpenBao](https://openbao.org/)), as well as extending the built-in Lua capabilities and SIMD handling via WasmEdge. 
+We will continue to maintian Splinter just as it is, however, it will be evolving around the needs of [The Foreshock Project](https://blog.foreshock.io) and not as much general-use. Most development going forward will be around getting RDMA working easily, adding post-quant row-level encryption with remote secret server support (such as [OpenBao](https://openbao.org/)), as well as extending the built-in Lua capabilities and SIMD handling via WasmEdge.
 
-### Free Software Commitment
+If a ***completely free embedder*** (endorsed or at least acknowledged by the FSF) emerges, the author is happy to also maintain a GPL3+ fork of the library since it's useful as part of the OS. There's little point in doing so unless that happens (or some other pressing GPL3+ lean vector problem emerges).
 
-We will continue to maintain **Libshiver** (_Shiver_) as a conservative fork of Libsplinter (Splinter) that:
-
- - Does not encourage external embedders (we will eventually be releasing our own to fill this gap, we hope!)
- - Links against `libreadline()` instead of vendoring linenoise like we do
- - Removes CLI commands that make sense only when embedders are present
-
-This means we'll continue to re-release updates (with the same treatment) to keep the GPL3 fork in step with the parent, including any security updates (it uses `mmap()` so it's not really that kind of surface - however any other file is governed is how Splinter/Shiver are governed).
-
-We will also move to GNU build/lib tools for this fork (the author is fine with CMake and GNU Autotools and loves M4).
+But as of now, a GPL fork would be pretty pointless since it requires a dependency free software can't meet or easily produce independently.
 
 ## License
 
